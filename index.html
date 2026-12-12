@@ -1,540 +1,654 @@
+
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student e-Portfolio | Cybersecurity & Software Engineering</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f0f6ff',
-                            100: '#e0edff',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            900: '#1e3a8a',
-                        },
-                        accent: {
-                            500: '#06b6d4',
-                            600: '#0891b2',
-                            400: '#22d3ee',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study 4 | GovE-Citizen Security Architecture</title>
 
-        /* Glassmorphism Effect */
-        .glass-panel {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        .glass-nav {
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #243247;
+    line-height: 1.7;
+}
 
-        .glass-card {
-            background: rgba(30, 41, 59, 0.5);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+header {
+    background: #102c4e;
+    color: white;
+    padding: 45px 8%;
+}
 
-        .glass-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(59, 130, 246, 0.4);
-            box-shadow: 0 12px 24px -10px rgba(59, 130, 246, 0.15);
-        }
+header h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
 
-        /* Video Container for 16:9 Aspect Ratio */
-        .video-container {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-            border-radius: 0.75rem;
-        }
+header p {
+    color: #d2e2f4;
+}
 
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
+nav {
+    background: #173e68;
+    padding: 15px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0f172a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #334155;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #475569;
-        }
-    </style>
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #75c8ff;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.05);
+}
+
+h2 {
+    color: #173e68;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #e2eaf3;
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #245b89;
+    margin: 18px 0 8px;
+}
+
+ul {
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.hero-box {
+    background: #eaf3fc;
+    border-left: 5px solid #2878b9;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #f1f6fb;
+    border: 1px solid #dce7f2;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+th {
+    background: #173e68;
+    color: white;
+    text-align: left;
+}
+
+th, td {
+    padding: 13px;
+    border: 1px solid #dce3eb;
+    vertical-align: top;
+}
+
+tr:nth-child(even) {
+    background: #f3f7fb;
+}
+
+.diagram {
+    overflow-x: auto;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.diagram svg {
+    min-width: 650px;
+    max-width: 100%;
+    height: auto;
+}
+
+.note {
+    background: #fff5dc;
+    border-left: 4px solid #e6a329;
+    padding: 15px;
+    margin-top: 18px;
+}
+
+footer {
+    background: #102c4e;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 25px;
+    }
+    section {
+        padding: 20px;
+    }
+    nav {
+        gap: 12px;
+    }
+    table {
+        font-size: 12px;
+    }
+}
+</style>
 </head>
-<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-brand-500 selection:text-white">
 
-    <header class="sticky top-0 z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <div class="flex items-center space-x-3">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-accent-400 flex items-center justify-center font-bold text-white shadow-lg shadow-brand-500/20">
-                        eP
-                    </div>
-                    <span class="font-bold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
-                        Student e-Portfolio
-                    </span>
-                </div>
-                
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex space-x-1 lg:space-x-2" aria-label="Main Navigation">
-                    <a href="#home" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition">Home</a>
-                    <a href="#labs" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition">Labs & Cases</a>
-                    <a href="#reflection" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition">Reflection</a>
-                    <a href="#skills" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition">Skills</a>
-                    <a href="#resources" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition">Resources</a>
-                </nav>
+<body>
 
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" type="button" class="p-2 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none" aria-label="Toggle navigation menu">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
+<header>
+    <h1>GovE-Citizen Digital Identity</h1>
+    <p>Case Study 4 | Secure Programming Project</p>
+    <p>E-Government & Municipal Service Management Platform</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#dfd">DFD</a>
+    <a href="#stride">STRIDE</a>
+    <a href="#rbac">RBAC</a>
+    <a href="#mediation">Complete Mediation</a>
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+<section id="home">
+    <h2>1. Project Overview</h2>
+
+    <div class="hero-box">
+        <p>
+        GovE-Citizen is an electronic government platform
+        designed to manage public services such as tax filings,
+        business licence renewals and civil registration.
+        The platform uses an Enterprise Java Middleware layer
+        to process XML and JSON documents.
+        </p>
+    </div>
+
+    <h3>Project Objectives</h3>
+    <ul>
+        <li>Identify security vulnerabilities in the government portal.</li>
+        <li>Analyze system architecture and data flow.</li>
+        <li>Identify threats using the STRIDE framework.</li>
+        <li>Recommend appropriate access control mechanisms.</li>
+        <li>Improve the confidentiality, integrity and availability of citizen data.</li>
+    </ul>
+
+    <h3>Security Architect – Member 1</h3>
+    <div class="cards">
+        <div class="card">
+            <h3>DFD</h3>
+            <p>Represent the movement of data between users, application components and databases.</p>
         </div>
 
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-slate-800/80 px-4 pt-2 pb-4 space-y-1">
-            <a href="#home" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Home</a>
-            <a href="#labs" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Labs & Cases</a>
-            <a href="#reflection" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Reflection</a>
-            <a href="#skills" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Skills</a>
-            <a href="#resources" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800">Resources</a>
+        <div class="card">
+            <h3>STRIDE</h3>
+            <p>Identify potential security threats affecting the application.</p>
         </div>
-    </header>
 
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
-
-        <section id="home" class="scroll-mt-24 space-y-8">
-            <!-- Hero Banner -->
-            <div class="relative overflow-hidden rounded-2xl glass-panel p-8 md:p-12 border border-slate-800">
-                <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-accent-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-                <div class="relative z-10 max-w-3xl space-y-4">
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-400 border border-brand-500/20">
-                        Academic Capstone Showcase
-                    </span>
-                    <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                        Security Implementation & Vulnerability Analysis Portfolio
-                    </h1>
-                    <p class="text-slate-300 text-base md:text-lg leading-relaxed">
-                        <span class="font-semibold text-slate-200">Scenario:</span> [WRITE YOUR INTRO - e.g., "This e-Portfolio documents our team's hands-on empirical study on identifying, demonstrating, and remediating common mobile and web application vulnerabilities. Through six distinct implementation cases, we showcase real-world attack vectors alongside secure coding best practices."]
-                    </p>
-                    
-                    <div class="pt-4 flex flex-wrap gap-4 text-sm text-slate-400 border-t border-slate-800/80">
-                        <div><strong class="text-slate-200">Programme:</strong> [YOUR PROGRAMME]</div>
-                        <div class="hidden sm:block">•</div>
-                        <div><strong class="text-slate-200">Instructor:</strong> [INSTRUCTOR NAME]</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Team Members Section -->
-            <div class="space-y-4">
-                <h2 class="text-2xl font-bold text-white flex items-center gap-2">
-                    <svg class="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-                    Group Members & Contributions
-                </h2>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <!-- Member 1 -->
-                    <div class="glass-card p-5 rounded-xl space-y-3 relative overflow-hidden">
-                        <div class="w-2 h-full bg-brand-500 absolute left-0 top-0"></div>
-                        <div class="pl-2">
-                            <h3 class="font-bold text-white text-base">[YOUR NAME]</h3>
-                            <p class="text-xs text-brand-400 font-mono mt-0.5">Matric: [YOUR MATRIC]</p>
-                            <span class="inline-block mt-2 px-2.5 py-0.5 text-xs font-medium bg-slate-800 text-slate-300 rounded-md border border-slate-700">
-                                Role: [Your Role]
-                            </span>
-                            <p class="text-xs text-slate-400 mt-3 leading-relaxed">
-                                <strong class="text-slate-300">Contribution:</strong> [Contribution details here - e.g., Managed database security implementation and case studies analysis.]
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Member 2 -->
-                    <div class="glass-card p-5 rounded-xl space-y-3 relative overflow-hidden">
-                        <div class="w-2 h-full bg-accent-500 absolute left-0 top-0"></div>
-                        <div class="pl-2">
-                            <h3 class="font-bold text-white text-base">[YOUR NAME]</h3>
-                            <p class="text-xs text-accent-400 font-mono mt-0.5">Matric: [YOUR MATRIC]</p>
-                            <span class="inline-block mt-2 px-2.5 py-0.5 text-xs font-medium bg-slate-800 text-slate-300 rounded-md border border-slate-700">
-                                Role: [Your Role]
-                            </span>
-                            <p class="text-xs text-slate-400 mt-3 leading-relaxed">
-                                <strong class="text-slate-300">Contribution:</strong> [Contribution details here - e.g., Developed live code login test vulnerabilities and UI components.]
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Member 3 -->
-                    <div class="glass-card p-5 rounded-xl space-y-3 relative overflow-hidden">
-                        <div class="w-2 h-full bg-indigo-500 absolute left-0 top-0"></div>
-                        <div class="pl-2">
-                            <h3 class="font-bold text-white text-base">[YOUR NAME]</h3>
-                            <p class="text-xs text-indigo-400 font-mono mt-0.5">Matric: [YOUR MATRIC]</p>
-                            <span class="inline-block mt-2 px-2.5 py-0.5 text-xs font-medium bg-slate-800 text-slate-300 rounded-md border border-slate-700">
-                                Role: [Your Role]
-                            </span>
-                            <p class="text-xs text-slate-400 mt-3 leading-relaxed">
-                                <strong class="text-slate-300">Contribution:</strong> [Contribution details here - e.g., Implemented SQL injection prevention protocols and API routing.]
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Member 4 -->
-                    <div class="glass-card p-5 rounded-xl space-y-3 relative overflow-hidden">
-                        <div class="w-2 h-full bg-emerald-500 absolute left-0 top-0"></div>
-                        <div class="pl-2">
-                            <h3 class="font-bold text-white text-base">[YOUR NAME]</h3>
-                            <p class="text-xs text-emerald-400 font-mono mt-0.5">Matric: [YOUR MATRIC]</p>
-                            <span class="inline-block mt-2 px-2.5 py-0.5 text-xs font-medium bg-slate-800 text-slate-300 rounded-md border border-slate-700">
-                                Role: [Your Role]
-                            </span>
-                            <p class="text-xs text-slate-400 mt-3 leading-relaxed">
-                                <strong class="text-slate-300">Contribution:</strong> [Contribution details here - e.g., Compiled video demonstrations and authored documentation.]
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="labs" class="scroll-mt-24 space-y-8">
-            <div class="border-b border-slate-800 pb-4">
-                <h2 class="text-3xl font-extrabold text-white tracking-tight">Labs & Vulnerabilities Cases</h2>
-                <p class="text-slate-400 text-sm mt-1">Interactive demonstrations, video walkthroughs, and security reflections.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                <!-- Case 1: Login Test -->
-                <article class="glass-card rounded-xl overflow-hidden flex flex-col justify-between p-5 space-y-4">
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-500/10 text-brand-400 border border-brand-500/20">Case 1</span>
-                            <span class="text-xs text-slate-400 font-medium">Login Test</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-white">Authentication & Login Vulnerability</h3>
-                        <p class="text-slate-300 text-xs leading-relaxed">
-                            Demonstration of broken authentication mechanisms in login workflows and implementation of secure credential hashing with rate limiting.
-                        </p>
-                        
-                        <!-- Embedded YouTube Video -->
-                        <div class="video-container my-3 bg-slate-900 border border-slate-800">
-                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Case 1 - Login Test Vulnerability Demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                        </div>
-
-                        <!-- Reflection -->
-                        <div class="bg-slate-900/60 p-3 rounded-lg border border-slate-800 text-xs text-slate-300 space-y-1">
-                            <span class="font-semibold text-brand-400 block">Reflection:</span>
-                            <p>[2–3 SENTENCES: Reflected on the critical impact of improper session management. Implementing multi-factor authentication and enforced salted passwords greatly mitigates credential stuffing attacks.]</p>
-                        </div>
-                    </div>
-
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs transition border border-slate-700 shadow-sm">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                        View on GitHub
-                    </a>
-                </article>
-
-                <!-- Case 2: Data 1 -->
-                <article class="glass-card rounded-xl overflow-hidden flex flex-col justify-between p-5 space-y-4">
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-accent-500/10 text-accent-400 border border-accent-500/20">Case 2</span>
-                            <span class="text-xs text-slate-400 font-medium">Data Security 1</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-white">Insecure Local Data Storage</h3>
-                        <p class="text-slate-300 text-xs leading-relaxed">
-                            Analyzing unencrypted local storage vulnerability on client devices and fixing it using Room with SQLCipher integration.
-                        </p>
-                        
-                        <div class="video-container my-3 bg-slate-900 border border-slate-800">
-                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Case 2 - Insecure Data Storage Demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                        </div>
-
-                        <div class="bg-slate-900/60 p-3 rounded-lg border border-slate-800 text-xs text-slate-300 space-y-1">
-                            <span class="font-semibold text-accent-400 block">Reflection:</span>
-                            <p>[2–3 SENTENCES: Storing user tokens in plain text poses severe risk if physical device access is compromised. Encrypted Shared Preferences and hardware-backed keystores are non-negotiable.]</p>
-                        </div>
-                    </div>
-
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs transition border border-slate-700 shadow-sm">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                        View on GitHub
-                    </a>
-                </article>
-
-                <!-- Case 3: Data 2 -->
-                <article class="glass-card rounded-xl overflow-hidden flex flex-col justify-between p-5 space-y-4">
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20">Case 3</span>
-                            <span class="text-xs text-slate-400 font-medium">Data Security 2</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-white">Insecure Transit & API Data Leakage</h3>
-                        <p class="text-slate-300 text-xs leading-relaxed">
-                            Intercepting unencrypted HTTP traffic via Proxy tools and securing data transmission using Retrofit SSL Pinning.
-                        </p>
-                        
-                        <div class="video-container my-3 bg-slate-900 border border-slate-800">
-                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Case 3 - Transit Data Leakage Demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                        </div>
-
-                        <div class="bg-slate-900/60 p-3 rounded-lg border border-slate-800 text-xs text-slate-300 space-y-1">
-                            <span class="font-semibold text-purple-400 block">Reflection:</span>
-                            <p>[2–3 SENTENCES: Man-in-the-middle attacks highlight why TLS is not enough on its own. Implementing certificate pinning guarantees that client apps communicate exclusively with authentic backends.]</p>
-                        </div>
-                    </div>
-
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs transition border border-slate-700 shadow-sm">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                        View on GitHub
-                    </a>
-                </article>
-
-                <!-- Case 4: SQL Injection -->
-                <article class="glass-card rounded-xl overflow-hidden flex flex-col justify-between p-5 space-y-4">
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">Case 4</span>
-                            <span class="text-xs text-slate-400 font-medium">Injection Attack</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-white">SQL Injection Remediation</h3>
-                        <p class="text-slate-300 text-xs leading-relaxed">
-                            Simulating SQL Injection in query inputs and patching it with parameterized queries and ORM object mappers.
-                        </p>
-                        
-                        <div class="video-container my-3 bg-slate-900 border border-slate-800">
-                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Case 4 - SQL Injection Demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                        </div>
-
-                        <div class="bg-slate-900/60 p-3 rounded-lg border border-slate-800 text-xs text-slate-300 space-y-1">
-                            <span class="font-semibold text-rose-400 block">Reflection:</span>
-                            <p>[2–3 SENTENCES: Dynamic query string concatenation remains a primary cause of database breaches. Adopting prepared statements completely isolates executable commands from user input data.]</p>
-                        </div>
-                    </div>
-
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs transition border border-slate-700 shadow-sm">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                        View on GitHub
-                    </a>
-                </article>
-
-                <!-- Case 5: Placeholder 1 -->
-                <article class="glass-card rounded-xl overflow-hidden flex flex-col justify-between p-5 space-y-4">
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">Case 5</span>
-                            <span class="text-xs text-slate-400 font-medium">CameraX / ML Integration</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-white">Biometric & Camera Permission Leak</h3>
-                        <p class="text-slate-300 text-xs leading-relaxed">
-                            Evaluating excessive permission vulnerabilities in CameraX pipeline and scoping runtime permission checks.
-                        </p>
-                        
-                        <div class="video-container my-3 bg-slate-900 border border-slate-800">
-                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Case 5 - CameraX Permission Vulnerability" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                        </div>
-
-                        <div class="bg-slate-900/60 p-3 rounded-lg border border-slate-800 text-xs text-slate-300 space-y-1">
-                            <span class="font-semibold text-amber-400 block">Reflection:</span>
-                            <p>[2–3 SENTENCES: Principle of least privilege must extend to client hardware permissions. Explicit user consent and scoped hardware access prevent hidden background monitoring vulnerabilities.]</p>
-                        </div>
-                    </div>
-
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs transition border border-slate-700 shadow-sm">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                        View on GitHub
-                    </a>
-                </article>
-
-                <!-- Case 6: Placeholder 2 -->
-                <article class="glass-card rounded-xl overflow-hidden flex flex-col justify-between p-5 space-y-4">
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Case 6</span>
-                            <span class="text-xs text-slate-400 font-medium">Firestore Security Rules</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-white">Cloud Database Misconfiguration</h3>
-                        <p class="text-slate-300 text-xs leading-relaxed">
-                            Fixing permissive public read/write access in Firebase Firestore by enforcing role-based rule definitions.
-                        </p>
-                        
-                        <div class="video-container my-3 bg-slate-900 border border-slate-800">
-                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Case 6 - Firestore Misconfiguration Demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                        </div>
-
-                        <div class="bg-slate-900/60 p-3 rounded-lg border border-slate-800 text-xs text-slate-300 space-y-1">
-                            <span class="font-semibold text-emerald-400 block">Reflection:</span>
-                            <p>[2–3 SENTENCES: Cloud databases defaulting to open access represent a significant vulnerability vector. Custom Firestore rule validations are essential for verifying user authentication tokens before granting document reads.]</p>
-                        </div>
-                    </div>
-
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs transition border border-slate-700 shadow-sm">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                        View on GitHub
-                    </a>
-                </article>
-
-            </div>
-        </section>
-
-        <section id="reflection" class="scroll-mt-24">
-            <div class="glass-panel p-8 rounded-2xl border border-slate-800 space-y-4">
-                <div class="flex items-center gap-3">
-                    <div class="p-2.5 rounded-lg bg-brand-500/10 text-brand-400 border border-brand-500/20">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                    </div>
-                    <h2 class="text-2xl font-bold text-white">Reflection & Learning Journey</h2>
-                </div>
-                <div class="text-slate-300 text-sm md:text-base leading-relaxed space-y-3">
-                    <p>
-                        [3–4 SENTENCES: Throughout this course, our team moved beyond theoretical knowledge to gain direct experience in defensive software architecture and penetration testing fundamentals. We discovered that building secure systems requires integrating vulnerability mitigation directly into every layer of software design rather than treating security as an afterthought. This collaborative project honed our technical capabilities in secure API integration, encrypted data storage, and cloud policy management while reinforcing the critical importance of continuous code auditing.]
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills" class="scroll-mt-24 space-y-4">
-            <div class="border-b border-slate-800 pb-2">
-                <h2 class="text-2xl font-bold text-white">Skills & Tech Stack</h2>
-                <p class="text-slate-400 text-xs">Technologies, frameworks, and security concepts applied.</p>
-            </div>
-
-            <div class="flex flex-wrap gap-2.5">
-                <span class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-brand-300 border border-brand-500/30 flex items-center gap-2 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-brand-400"></span> SQL Injection
-                </span>
-                <span class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-accent-300 border border-accent-500/30 flex items-center gap-2 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-accent-400"></span> Python
-                </span>
-                <span class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-purple-300 border border-purple-500/30 flex items-center gap-2 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-purple-400"></span> Room Database
-                </span>
-                <span class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-emerald-300 border border-emerald-500/30 flex items-center gap-2 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Retrofit
-                </span>
-                <span class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-amber-300 border border-amber-500/30 flex items-center gap-2 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-amber-400"></span> Firebase Firestore
-                </span>
-                <span class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-rose-300 border border-rose-500/30 flex items-center gap-2 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-rose-400"></span> ML Kit
-                </span>
-                <span class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-cyan-300 border border-cyan-500/30 flex items-center gap-2 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span> CameraX
-                </span>
-                <span class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-indigo-300 border border-indigo-500/30 flex items-center gap-2 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-indigo-400"></span> SSL Pinning
-                </span>
-                <span class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-teal-300 border border-teal-500/30 flex items-center gap-2 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-teal-400"></span> HTML5 / Tailwind CSS
-                </span>
-            </div>
-        </section>
-
-        <section id="resources" class="scroll-mt-24 space-y-4">
-            <div class="glass-panel p-6 rounded-xl border border-slate-800 space-y-4">
-                <h2 class="text-xl font-bold text-white flex items-center gap-2">
-                    <svg class="w-5 h-5 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-                    Resources & Acknowledgements
-                </h2>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-300">
-                    <div>
-                        <h3 class="font-semibold text-slate-200 text-sm mb-2">APIs & Libraries Used</h3>
-                        <ul class="list-disc list-inside space-y-1 text-slate-400">
-                            <li>Retrofit REST Client Library</li>
-                            <li>Android Room Persistence Library & SQLCipher</li>
-                            <li>Firebase SDK for Android & Firestore Rules Engine</li>
-                            <li>Google ML Kit Vision SDK & CameraX Jetpack Library</li>
-                            <li>Tailwind CSS Utility Framework</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 class="font-semibold text-slate-200 text-sm mb-2">AI Assistance Acknowledgement</h3>
-                        <p class="text-slate-400 leading-relaxed">
-                            Generative AI tools (including ChatGPT and Claude) were utilized as coding assistants for generating base HTML boilerplate structural templates, optimizing CSS responsive layout styling, and proofreading vulnerability reflection descriptions. All security implementation code and logic were manually written and verified by our team.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="glass-nav mt-12 py-6 border-t border-slate-800 text-center text-xs text-slate-400">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <p>© 2026 <span class="text-slate-200 font-semibold">[YOUR NAME]</span> | Matric No: <span class="text-slate-200 font-semibold">[YOUR MATRIC]</span></p>
-            <p class="text-slate-500">Student e-Portfolio • Designed for GitHub Pages</p>
+        <div class="card">
+            <h3>RBAC</h3>
+            <p>Define user roles and their permitted system operations.</p>
         </div>
-    </footer>
 
-    <script>
-        // Toggle mobile menu visibility
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
+        <div class="card">
+            <h3>Complete Mediation</h3>
+            <p>Ensure authorization is verified for every protected access request.</p>
+        </div>
+    </div>
+</section>
 
-        if (menuBtn && mobileMenu) {
-            menuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
+<!-- ARCHITECTURE -->
+<section id="architecture">
+    <h2>2. System Architecture</h2>
 
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
-                });
-            });
-        }
-    </script>
+    <p>The GovE-Citizen platform consists of the following major components:</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>1. Citizen</h3>
+            <p>Uses the portal to access government services and submit personal information.</p>
+        </div>
+
+        <div class="card">
+            <h3>2. Web Portal</h3>
+            <p>Provides the interface for login, tax filing and other public services.</p>
+        </div>
+
+        <div class="card">
+            <h3>3. Java Middleware</h3>
+            <p>Processes XML and JSON documents and handles application requests.</p>
+        </div>
+
+        <div class="card">
+            <h3>4. Database</h3>
+            <p>Stores citizen information, tax records and registration details.</p>
+        </div>
+
+        <div class="card">
+            <h3>5. Administrator</h3>
+            <p>Manages authorized administrative functions and user permissions.</p>
+        </div>
+
+        <div class="card">
+            <h3>6. Logging Service</h3>
+            <p>Records system activities for monitoring and auditing purposes.</p>
+        </div>
+    </div>
+</section>
+
+<!-- DFD -->
+<section id="dfd">
+    <h2>3. Data Flow Diagram (DFD)</h2>
+
+    <p>
+    The DFD illustrates how information moves through the
+    GovE-Citizen platform, from external users to the application
+    middleware and database.
+    </p>
+
+    <h3>Level 1 – System Data Flow</h3>
+
+    <div class="diagram">
+    <svg viewBox="0 0 850 510" xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#2878b9"/>
+            </marker>
+        </defs>
+
+        <!-- Citizen -->
+        <rect x="30" y="65" width="150" height="65"
+        rx="9" fill="#dcecff" stroke="#2878b9" stroke-width="2"/>
+        <text x="105" y="103" text-anchor="middle"
+        font-size="16" font-weight="bold" fill="#173e68">Citizen</text>
+
+        <!-- Admin -->
+        <rect x="30" y="350" width="150" height="65"
+        rx="9" fill="#dcecff" stroke="#2878b9" stroke-width="2"/>
+        <text x="105" y="388" text-anchor="middle"
+        font-size="16" font-weight="bold" fill="#173e68">Administrator</text>
+
+        <!-- Portal -->
+        <rect x="260" y="65" width="180" height="75"
+        rx="10" fill="#d9f3e6" stroke="#269b67" stroke-width="2"/>
+        <text x="350" y="97" text-anchor="middle"
+        font-size="15" font-weight="bold" fill="#175d3c">Web Portal</text>
+        <text x="350" y="118" text-anchor="middle"
+        font-size="12" fill="#175d3c">Authentication / Requests</text>
+
+        <!-- Middleware -->
+        <rect x="520" y="185" width="220" height="85"
+        rx="10" fill="#fff0d5" stroke="#d69a27" stroke-width="2"/>
+        <text x="630" y="218" text-anchor="middle"
+        font-size="15" font-weight="bold" fill="#805510">Java Middleware</text>
+        <text x="630" y="241" text-anchor="middle"
+        font-size="12" fill="#805510">XML / JSON Processing</text>
+
+        <!-- Database -->
+        <rect x="520" y="365" width="220" height="75"
+        rx="10" fill="#f0e4ff" stroke="#8954bd" stroke-width="2"/>
+        <text x="630" y="397" text-anchor="middle"
+        font-size="15" font-weight="bold" fill="#58358a">Database</text>
+        <text x="630" y="418" text-anchor="middle"
+        font-size="12" fill="#58358a">Citizen Records</text>
+
+        <!-- Logging -->
+        <rect x="260" y="365" width="180" height="75"
+        rx="10" fill="#ffe7e7" stroke="#c45a5a" stroke-width="2"/>
+        <text x="350" y="397" text-anchor="middle"
+        font-size="15" font-weight="bold" fill="#923b3b">Logging Service</text>
+        <text x="350" y="418" text-anchor="middle"
+        font-size="12" fill="#923b3b">Audit Events</text>
+
+        <!-- Flows -->
+        <path d="M180 97 H260" stroke="#2878b9"
+        stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+        <text x="220" y="85" text-anchor="middle" font-size="11">Requests</text>
+
+        <path d="M440 105 H480 V215 H520" stroke="#2878b9"
+        stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+        <text x="465" y="158" font-size="11">Data</text>
+
+        <path d="M180 380 H220 V140 H260" stroke="#2878b9"
+        stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+        <text x="188" y="275" font-size="11">Admin requests</text>
+
+        <path d="M630 270 V365" stroke="#2878b9"
+        stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+        <text x="645" y="320" font-size="11">Read / Write</text>
+
+        <path d="M520 240 H480 V402 H440" stroke="#2878b9"
+        stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+        <text x="448" y="340" font-size="11">Audit events</text>
+
+        <path d="M520 385 H475 V130 H440"
+        stroke="#2878b9" stroke-width="1.5"
+        stroke-dasharray="5,5" fill="none"/>
+
+        <text x="425" y="490" text-anchor="middle"
+        font-size="12" fill="#64748b">
+        Conceptual DFD – GovE-Citizen System
+        </text>
+    </svg>
+    </div>
+
+    <div class="note">
+        <strong>Note:</strong> This is a conceptual DFD based on
+        the scenario description. The exact internal architecture
+        and communication protocols are not fully specified in the case study.
+    </div>
+
+    <h3>Data Flow Explanation</h3>
+    <ol>
+        <li>Citizens submit requests through the web portal.</li>
+        <li>The portal forwards requests to the Java middleware.</li>
+        <li>The middleware processes XML and JSON documents.</li>
+        <li>Authorized requests access the database.</li>
+        <li>System activities are recorded by the logging service.</li>
+        <li>Administrators access management functions according to their permissions.</li>
+    </ol>
+</section>
+
+<!-- STRIDE -->
+<section id="stride">
+    <h2>4. STRIDE Threat Modeling</h2>
+
+    <p>
+    STRIDE is a threat modeling framework used to identify
+    six categories of security threats in software systems.
+    </p>
+
+    <table>
+        <tr>
+            <th>STRIDE Category</th>
+            <th>Meaning</th>
+            <th>Related Case Study Vulnerability</th>
+            <th>Security Impact</th>
+        </tr>
+
+        <tr>
+            <td>Spoofing</td>
+            <td>Impersonating another user or identity.</td>
+            <td>Flaw 5: Plaintext HTTP & No TLS</td>
+            <td>Login credentials may be exposed and misused.</td>
+        </tr>
+
+        <tr>
+            <td>Tampering</td>
+            <td>Unauthorized modification of data.</td>
+            <td>Flaw 4: Privilege Escalation (BOLA)</td>
+            <td>Unauthorized changes to user roles and permissions.</td>
+        </tr>
+
+        <tr>
+            <td>Repudiation</td>
+            <td>Disputing an action without reliable evidence.</td>
+            <td>Flaw 6: Insecure PII Logging</td>
+            <td>Insufficiently protected audit records can weaken accountability and traceability.</td>
+        </tr>
+
+        <tr>
+            <td>Information Disclosure</td>
+            <td>Exposure of confidential information.</td>
+            <td>Flaw 1: XXE Injection</td>
+            <td>Unauthorized disclosure of sensitive system information.</td>
+        </tr>
+
+        <tr>
+            <td>Denial of Service</td>
+            <td>Disrupting system availability.</td>
+            <td>Flaw 3: Blind SQL Injection</td>
+            <td>Database resources and application availability may be affected.</td>
+        </tr>
+
+        <tr>
+            <td>Elevation of Privilege</td>
+            <td>Gaining permissions beyond an authorized role.</td>
+            <td>Flaw 4: Privilege Escalation (BOLA)</td>
+            <td>Ordinary citizens may obtain unauthorized administrative privileges.</td>
+        </tr>
+    </table>
+
+    <h3>Additional Vulnerability Mapping</h3>
+
+    <table>
+        <tr>
+            <th>Flaw</th>
+            <th>Vulnerability</th>
+            <th>STRIDE Threat</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>XXE Injection</td>
+            <td>Information Disclosure</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Path Traversal</td>
+            <td>Information Disclosure</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Blind SQL Injection</td>
+            <td>Information Disclosure / Denial of Service</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>Privilege Escalation (BOLA)</td>
+            <td>Elevation of Privilege / Tampering</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>Plaintext HTTP & No TLS</td>
+            <td>Spoofing / Information Disclosure</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>Insecure PII Logging</td>
+            <td>Information Disclosure / Repudiation</td>
+        </tr>
+    </table>
+
+    <div class="note">
+        STRIDE mappings are analytical classifications.
+        One vulnerability may be associated with more than one threat category.
+    </div>
+</section>
+
+<!-- RBAC -->
+<section id="rbac">
+    <h2>5. Role-Based Access Control (RBAC)</h2>
+
+    <p>
+    Role-Based Access Control (RBAC) is a security mechanism
+    that assigns permissions according to user roles.
+    It ensures that users can only access functions required
+    for their responsibilities.
+    </p>
+
+    <h3>Proposed User Roles</h3>
+
+    <table>
+        <tr>
+            <th>User Role</th>
+            <th>Permitted Activities</th>
+            <th>Restricted Activities</th>
+        </tr>
+
+        <tr>
+            <td>Citizen</td>
+            <td>View personal records, submit tax filings, renew business licences and update permitted personal information.</td>
+            <td>Cannot access other citizens' records or administrative functions.</td>
+        </tr>
+
+        <tr>
+            <td>Government Officer</td>
+            <td>Review assigned applications and process authorized public service requests.</td>
+            <td>Cannot change system-wide roles or access unrelated records.</td>
+        </tr>
+
+        <tr>
+            <td>System Administrator</td>
+            <td>Manage user accounts, assign approved roles and maintain system configurations.</td>
+            <td>Must follow privileged access controls and audit requirements.</td>
+        </tr>
+
+        <tr>
+            <td>Auditor</td>
+            <td>Review authorized audit records and monitor system activities.</td>
+            <td>Cannot modify citizen records or change user permissions.</td>
+        </tr>
+    </table>
+
+    <h3>RBAC Security Principles</h3>
+
+    <ul>
+        <li><strong>Least Privilege:</strong> Users receive only the permissions needed to perform their duties.</li>
+        <li><strong>Role Separation:</strong> Administrative and ordinary citizen responsibilities are separated.</li>
+        <li><strong>Access Restrictions:</strong> Sensitive information is accessible only to authorized users.</li>
+        <li><strong>Accountability:</strong> Privileged activities should be recorded for auditing.</li>
+    </ul>
+</section>
+
+<!-- COMPLETE MEDIATION -->
+<section id="mediation">
+    <h2>6. Complete Mediation</h2>
+
+    <p>
+    Complete Mediation is a security principle that requires
+    every access request to a protected resource to be
+    checked for authorization.
+    </p>
+
+    <h3>Identified Problem</h3>
+
+    <div class="hero-box">
+        <p>
+        In Case Study 4, the administrative role-update endpoint
+        does not properly re-verify user session roles on the
+        server side before processing role changes.
+        This creates a privilege escalation vulnerability (BOLA).
+        </p>
+    </div>
+
+    <h3>Recommended Security Improvements</h3>
+
+    <ol>
+        <li>Verify the authenticated user's identity for every protected request.</li>
+        <li>Check the user's role and permissions on the server side.</li>
+        <li>Verify that the user is authorized to access the requested resource.</li>
+        <li>Reject requests that do not meet authorization requirements.</li>
+        <li>Record privileged operations for security auditing.</li>
+        <li>Recheck permissions whenever sensitive information or administrative functions are accessed.</li>
+    </ol>
+
+    <h3>Expected Security Benefits</h3>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Prevent Unauthorized Access</h3>
+            <p>Only authorized users can access protected resources.</p>
+        </div>
+
+        <div class="card">
+            <h3>Protect Citizen Data</h3>
+            <p>Reduces unauthorized access to confidential information.</p>
+        </div>
+
+        <div class="card">
+            <h3>Prevent Privilege Escalation</h3>
+            <p>Prevents ordinary users from performing administrative actions without permission.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion">
+    <h2>7. Conclusion</h2>
+
+    <p>
+    The GovE-Citizen platform requires a strong security architecture
+    to protect government services and sensitive citizen information.
+    Through Data Flow Diagrams, Trust Boundary analysis, STRIDE
+    threat modeling, RBAC and Complete Mediation, potential security
+    weaknesses can be identified and addressed.
+    These security measures help improve the confidentiality,
+    integrity and availability of the government platform.
+    </p>
+</section>
+
+<section id="references">
+    <h2>8. References</h2>
+    <ul>
+        <li>TTTN3133 Secure Programming – Group Project Case Studies, Case Study 4.</li>
+        <li>Course materials on Secure Programming and Access Control.</li>
+        <li>STRIDE Threat Modeling Framework.</li>
+    </ul>
+</section>
+
+</div>
+
+<footer>
+    <p>GovE-Citizen Digital Identity & Public Services Portal</p>
+    <p>TTTN3133 – Secure Programming | Case Study 4</p>
+    <p>Member 1: Security Architect</p>
+    <p>© 2026 Secure Programming Project</p>
+</footer>
+
 </body>
 </html>
