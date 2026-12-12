@@ -1,4 +1,7 @@
-1. Introduction and Analysis
-GovE-Citizen is an E-Government platform that provides digital services such as tax filing, business licence renewal and civil registration. It uses Enterprise Java Middleware to process XML and JSON data.
-However, the system has six security vulnerabilities: XXE Injection, Path Traversal, Blind SQL Injection, Privilege Escalation (BOLA), Plaintext HTTP and Insecure PII Logging. These weaknesses may expose sensitive citizen information and allow unauthorized access.
-This case study focuses on analysing these vulnerabilities and proposing suitable security solutions to protect the system and its users.
+GovE-Citizen Security Improvements
+Project Overview
+This repository contains the implementation and testing of security improvements for selected vulnerabilities identified in the GovE-Citizen case study. The project is developed as part of TTTN3133 Secure Programming.
+
+The main objective is to demonstrate how security vulnerabilities can be identified, exploited in a controlled environment, and mitigated through appropriate security mechanisms.
+Project Scope
+This repository focuses on two security vulnerabilities:
