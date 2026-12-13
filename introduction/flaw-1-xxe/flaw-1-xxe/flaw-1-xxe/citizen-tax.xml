@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<citizenTaxForm>
+    <citizenName>Test Citizen</citizenName>
+    <taxYear>2026</taxYear>
+    <income>50000</income>
+    <taxAmount>2500</taxAmount>
+</citizenTaxForm>
