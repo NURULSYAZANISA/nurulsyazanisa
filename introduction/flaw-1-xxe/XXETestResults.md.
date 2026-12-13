@@ -1,0 +1,75 @@
+# XXE Testing Results
+
+## Test 1: Vulnerable Parser with Normal XML
+
+**Command:**
+```cmd
+java VulnerableXMLParser citizen-tax.xml
+```
+
+**Output:**
+```text
+XML processed successfully.
+Citizen Name: Test Citizen
+```
+
+**Result:** PASS
+
+The vulnerable parser successfully processed a normal XML document.
+
+## Test 2: Vulnerable Parser with Malicious XML
+
+**Command:**
+```cmd
+java VulnerableXMLParser malicious-tax.xml
+```
+
+**Output:**
+```text
+XML processed successfully.
+Citizen Name: This is confidential test information.
+Citizen ID: TEST-12345
+Account Status: Active
+```
+
+**Result:** VULNERABILITY CONFIRMED
+
+The parser processed the external entity and exposed the contents of the dummy test file.
+
+## Test 3: Secure Parser with Malicious XML
+
+**Command:**
+```cmd
+java SecureXMLParser malicious-tax.xml
+```
+
+**Output:**
+```text
+[Fatal Error] malicious-tax.xml:2:10: DOCTYPE is disallowed when the feature "http://apache.org/xml/features/disallow-doctype-decl" set to true.
+XML processing failed: DOCTYPE is disallowed when the feature "http://apache.org/xml/features/disallow-doctype-decl" set to true.
+```
+
+**Result:** PASS
+
+The secure parser rejected the malicious XML because DOCTYPE declarations are disabled.
+
+## Test 4: Secure Parser with Normal XML
+
+**Command:**
+```cmd
+java SecureXMLParser citizen-tax.xml
+```
+
+**Output:**
+```text
+Secure XML processed successfully.
+Citizen Name: Test Citizen
+```
+
+**Result:** PASS
+
+The secure parser successfully processed a normal XML document.
+
+## Overall Conclusion
+
+The tests demonstrate that the vulnerable XML parser can process external entities and expose file contents. After implementing secure XML parser configurations, malicious XML documents are rejected while normal XML documents continue to work correctly.
