@@ -48,7 +48,11 @@ public class SecureXMLParser {
 
             // Parse XML document
             Document document =
-                builder.parse(new File("citizen-tax.xml"));
+                File xmlFile = new File(
+    args.length > 0 ? args[0] : "citizen-tax.xml"
+);
+
+Document document = builder.parse(xmlFile);
 
             System.out.println("Secure XML processed successfully.");
 
