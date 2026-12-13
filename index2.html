@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GovE-Citizen | Secure Programming e-Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+    line-height: 1.7;
+}
+
+nav {
+    background: #101c32;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav .logo {
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+nav a {
+    color: #dce5f2;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #65d6c4;
+}
+
+.hero {
+    background: linear-gradient(135deg, #101c32, #164e63);
+    color: white;
+    padding: 100px 10%;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 750px;
+    color: #d2e3ee;
+    margin-bottom: 25px;
+}
+
+.hero .btn {
+    display: inline-block;
+    background: #65d6c4;
+    color: #102033;
+    padding: 12px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.stats {
+    display: flex;
+    gap: 50px;
+    margin-top: 45px;
+}
+
+.stats h2 {
+    color: #65d6c4;
+    font-size: 30px;
+}
+
+section {
+    padding: 75px 10%;
+}
+
+.section-label {
+    color: #168b88;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h2 {
+    font-size: 32px;
+    margin: 10px 0 25px;
+    color: #15243a;
+}
+
+h3 {
+    color: #18334b;
+    margin-bottom: 12px;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e4eaf0;
+    margin-bottom: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.member {
+    border-left: 4px solid #168b88;
+}
+
+.tag {
+    display: inline-block;
+    background: #e2f4f1;
+    color: #16756f;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 5px 4px 5px 0;
+}
+
+.flaw-number {
+    color: #168b88;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.flaw {
+    border-top: 3px solid #168b88;
+}
+
+.video {
+    background: #101c32;
+    color: white;
+    padding: 18px;
+    text-align: center;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.video a {
+    color: #65d6c4;
+    text-decoration: none;
+}
+
+.reflection {
+    background: #eaf4f4;
+}
+
+.resource a {
+    color: #168b88;
+    text-decoration: none;
+}
+
+footer {
+    background: #101c32;
+    color: #dce5f2;
+    text-align: center;
+    padding: 30px;
+    font-size: 13px;
+}
+
+@media(max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        flex-wrap: wrap;
+        gap: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">GOV E / SECURITY</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">Labs</a>
+        <a href="#projects">Projects</a>
+        <a href="#reflection">Reflection</a>
+        <a href="#skills">Skills</a>
+        <a href="#resources">Resources</a>
+    </div>
+</nav>
+
+<!-- HOME -->
+<header class="hero" id="home">
+    <p>Secure Programming e-Portfolio · Semester 1 2026/2027</p>
+
+    <h1>Securing digital services.<br>
+    Protecting citizen trust.</h1>
+
+    <p>
+        A group e-Portfolio documenting the security analysis and
+        remediation of GovE-Citizen Digital Identity & Public Services Portal.
+        The case study examines six application security flaws and demonstrates
+        practical improvements to strengthen confidentiality, integrity
+        and access control.
+    </p>
+
+    <a href="#projects" class="btn">Explore the case study ↓</a>
+
+    <div class="stats">
+        <div>
+            <h2>06</h2>
+            Security flaws analysed
+        </div>
+        <div>
+            <h2>04</h2>
+            Group members
+        </div>
+        <div>
+            <h2>100%</h2>
+            Total group contribution
+        </div>
+    </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+    <span class="section-label">01 / GROUP INFORMATION</span>
+    <h2>About this portfolio</h2>
+
+    <div class="card">
+        <h3>Project scenario</h3>
+        <p>
+            GovE-Citizen is an e-government platform that provides digital
+            services such as tax filing, business licence renewal and civil
+            registration. The platform uses Enterprise Java Middleware
+            to process XML and JSON data.
+        </p>
+
+        <p>
+            The case study identifies six security weaknesses that could
+            expose sensitive citizen information or enable unauthorised access.
+            The group analyses each flaw, explains its root cause and impact,
+            and proposes suitable mitigation measures.
+        </p>
+
+        <span class="tag">Web Application Security</span>
+        <span class="tag">Secure Coding</span>
+        <span class="tag">OWASP</span>
+    </div>
+
+    <div class="card">
+        <h3>Course & supervision</h3>
+        <p><b>Course:</b> TTTN3133 – Secure Programming</p>
+        <p><b>Semester:</b> Semester 1, Session 2026/2027</p>
+        <p><b>Group:</b> Group Six (6)</p>
+        <p><b>Lab Instructor:</b> Ts Dr Nur Hanis Sabrina</p>
+        <p><b>Programme:</b> Computer Science (Network Technology)</p>
+    </div>
+
+    <h3>Group members</h3>
+
+    <div class="grid">
+        <div class="card member">
+            <h3>Nurul Syazanisa Binti Mohd Shah</h3>
+            <p>A209716 · 25%</p>
+            <p>Responsible for the cover page, group members section,
+            Introduction and Analysis, and Flaw 1 (XXE Injection).</p>
+        </div>
+
+        <div class="card member">
+            <h3>Anis Maisara Binti Aizad Firdaus</h3>
+            <p>A211420 · 25%</p>
+            <p>Responsible for Flaw 2 (Path Traversal) and
+            Flaw 3 (Blind SQL Injection).</p>
+        </div>
+
+        <div class="card member">
+            <h3>Fifi Natasha Zulhelmy</h3>
+            <p>A211371 · 25%</p>
+            <p>Responsible for Flaw 4 (Privilege Escalation / BOLA)
+            and Flaw 5 (Plaintext HTTP & No TLS).</p>
+        </div>
+
+        <div class="card member">
+            <h3>Sharlis Hanisya Binti Shah Rizan</h3>
+            <p>A214515 · 25%</p>
+            <p>Responsible for Flaw 6 (Insecure PII Logging),
+            AI Usage Transparency, References coordination,
+            and Appendix & Timeline.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <span class="section-label">02 / SECURITY PROJECT</span>
+    <h2>GovE-Citizen: vulnerability analysis & remediation</h2>
+
+    <p>
+        Six flaws are covered in the case study. Each section
+        explains the vulnerability, its impact and the secure solution.
+    </p>
+
+    <div class="grid">
+
+        <div class="card flaw">
+            <span class="flaw-number">FLAW 01</span>
+            <h3>XXE Injection in XML Forms</h3>
+            <p>
+                The XML parser allowed external entity declarations
+                to be processed. The remediation disables DTD declarations
+                and external entity access, enables secure parser settings
+                and validates uploaded XML documents.
+            </p>
+            <div class="video">
+                ▶ GovE-Citizen · Secure Programming Flaw 01 Demonstration
+            </div>
+            <p><b>Reflection:</b> This flaw demonstrates why XML parsers
+            must be configured securely rather than relying on default
+            settings. Disabling external entity processing helps prevent
+            unauthorised access to server resources.</p>
+            <span class="tag">XML Security</span>
+            <span class="tag">Input Handling</span>
+        </div>
+
+        <div class="card flaw">
+            <span class="flaw-number">FLAW 02</span>
+            <h3>Path Traversal in Document Download</h3>
+            <p>
+                The document download function accepted a user-controlled
+                file path without sufficient validation. The secure
+                implementation resolves the requested path and ensures
+                that the file remains inside the authorised document directory.
+            </p>
+            <div class="video">▶ Flaw 02 Demonstration</div>
+            <p><b>Reflection:</b> Validating a filename alone is not enough
+            to protect file access. Canonicalising the path and checking
+            its final location helps prevent access outside the permitted
+            directory.</p>
+            <span class="tag">Path Validation</span>
+            <span class="tag">File Access Control</span>
+        </div>
+
+        <div class="card flaw">
+            <span class="flaw-number">FLAW 03</span>
+            <h3>Blind SQL Injection in Citizen Status</h3>
+            <p>
+                User input was inserted directly into a dynamic SQL query.
+                The improved implementation uses Prepared Statements,
+                parameterized queries, input validation and secure error handling.
+            </p>
+            <div class="video">▶ Flaw 03 Demonstration</div>
+            <p><b>Reflection:</b> Separating SQL commands from user-supplied
+            values helps prevent malicious input from changing the structure
+            of a database query.</p>
+            <span class="tag">SQL Injection</span>
+            <span class="tag">Prepared Statements</span>
+        </div>
+
+        <div class="card flaw">
+            <span class="flaw-number">FLAW 04</span>
+            <h3>Privilege Escalation (BOLA)</h3>
+            <p>
+                The role-update endpoint did not properly verify administrator
+                privileges on the server side. The secure approach restricts
+                role updates to authenticated users with the ADMIN role
+                and applies role-based access control.
+            </p>
+            <div class="video">▶ Flaw 04 Demonstration</div>
+            <p><b>Reflection:</b> Authentication alone does not guarantee
+            authorisation. Server-side role checks are necessary to protect
+            administrative functions and user data.</p>
+            <span class="tag">BOLA</span>
+            <span class="tag">RBAC</span>
+        </div>
+
+        <div class="card flaw">
+            <span class="flaw-number">FLAW 05</span>
+            <h3>Plaintext HTTP and No TLS</h3>
+            <p>
+                The login endpoint transmitted usernames and passwords
+                over an unencrypted HTTP connection. The secure configuration
+                enables HTTPS with TLS so data exchanged between the citizen
+                and server is encrypted in transit.
+            </p>
+            <div class="video">▶ Flaw 05 Demonstration</div>
+            <p><b>Reflection:</b> Sensitive information must be protected
+            while travelling across a network. Enforcing HTTPS and TLS
+            helps prevent attackers from reading login credentials.</p>
+            <span class="tag">HTTPS</span>
+            <span class="tag">TLS 1.2 / 1.3</span>
+            <span class="tag">MITM Prevention</span>
+        </div>
+
+        <div class="card flaw">
+            <span class="flaw-number">FLAW 06</span>
+            <h3>Insecure PII Logging</h3>
+            <p>
+                The logging service recorded sensitive citizen information,
+                including National ID numbers and income figures, in cleartext.
+                Mitigations include avoiding sensitive log data, masking values,
+                using correlation IDs and restricting log access.
+            </p>
+            <div class="video">▶ Flaw 06 Demonstration</div>
+            <p><b>Reflection:</b> Sensitive information can be exposed
+            through operational records as well as application responses.
+            Logs should contain only necessary information and must be
+            protected with suitable access controls.</p>
+            <span class="tag">PII Protection</span>
+            <span class="tag">Log Masking</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- REFLECTION -->
+<section id="reflection" class="reflection">
+    <span class="section-label">03 / LEARNING JOURNEY</span>
+    <h2>Reflection</h2>
+
+    <p>
+        Through this project, Group Six developed a better understanding
+        of how common application security weaknesses can affect the
+        confidentiality and integrity of citizen information, as well
+        as public trust in the GovE-Citizen platform.
+    </p>
+
+    <p>
+        By analysing six flaws which are XXE Injection, Path Traversal,
+        Blind SQL Injection, Privilege Escalation (BOLA), Plaintext HTTP
+        and Insecure PII Logging, we learned to identify their root causes,
+        possible impacts and suitable mitigation measures.
+    </p>
+
+    <p>
+        We also strengthened our understanding of secure implementation
+        practices, including secure XML parser configuration, path validation,
+        Prepared Statements, server-side Role-Based Access Control,
+        HTTPS with TLS, and masking or restricting access to sensitive log data.
+    </p>
+
+    <p>
+        Working together to prepare the analysis, diagrams, code improvements
+        and demonstrations helped us improve our technical skills, teamwork
+        and awareness that security must be considered throughout
+        application development.
+    </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <span class="section-label">04 / TECHNICAL CAPABILITIES</span>
+    <h2>Skills & technology</h2>
+
+    <p>Topics and technologies covered in this case study.</p>
+
+    <div class="card">
+        <span class="tag">Secure Programming</span>
+        <span class="tag">Web Application Security</span>
+        <span class="tag">HTTP & HTTPS</span>
+        <span class="tag">TLS / SSL</span>
+        <span class="tag">Java</span>
+        <span class="tag">Spring Security</span>
+        <span class="tag">SQL Injection Prevention</span>
+        <span class="tag">XML Security</span>
+        <span class="tag">Input Validation</span>
+        <span class="tag">Role-Based Access Control</span>
+        <span class="tag">PII Protection</span>
+        <span class="tag">Git & GitHub</span>
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS</span>
+    </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+    <span class="section-label">05 / REFERENCES & ACKNOWLEDGEMENT</span>
+    <h2>Resources</h2>
+
+    <p>Reference materials and tools used during the project.</p>
+
+    <div class="card resource">
+        <h3>References from Case Study 4</h3>
+
+        <p>
+            Code With Ease – By Varsha (2024, August 19)<br>
+            How to Mask Sensitive Data in Spring Boot with Log4j2.
+            <a href="https://www.youtube.com/" target="_blank">Watch reference video</a>
+        </p>
+
+        <p>
+            Deep Developer (2026, January 7)<br>
+            Path Traversal Vulnerability Explained.
+        </p>
+
+        <p>
+            OWASP Foundation (2023)<br>
+            <a href="https://owasp.org/www-project-top-ten/"
+            target="_blank">OWASP Top 10</a>
+        </p>
+
+        <p>
+            OWASP Foundation<br>
+            <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+            target="_blank">Logging Cheat Sheet</a>
+        </p>
+
+        <p>
+            OWASP Foundation<br>
+            <a href="https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+            target="_blank">Transport Layer Security Cheat Sheet</a>
+        </p>
+
+        <p>
+            GitHub Pages<br>
+            <a href="https://docs.github.com/en/pages"
+            target="_blank">GitHub Pages Documentation</a>
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>AI Usage Transparency</h3>
+        <p>
+            During the preparation of this project report, generative AI
+            tools such as Gemini were used ethically as assistive aids
+            under human supervision. AI assistance covered structuring
+            report sections, drafting illustrative diagrams and Java code
+            examples, formatting APA references, and organising the final
+            review checklist.
+        </p>
+
+        <p>
+            All AI-generated explanations, vulnerability mappings,
+            code snippets and reference entries were manually reviewed,
+            tested and verified by Group Six against the Case Study 4
+            (GovE-Citizen) specifications and course requirements
+            before final submission.
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 · Group Six</p>
+    <p>Nurul Syazanisa · Anis Maisara · Fifi Natasha · Sharlis Hanisya</p>
+    <p>GovE-Citizen · Secure Programming e-Portfolio</p>
+</footer>
+
+</body>
+</html>
