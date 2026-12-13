@@ -1,0 +1,13 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE citizenTaxForm [
+    <!ENTITY xxe SYSTEM "xxe-secret.txt">
+]>
+
+<citizenTaxForm>
+    <citizenName>&xxe;</citizenName>
+    <taxYear>2026</taxYear>
+    <income>50000</income>
+    <taxAmount>2500</taxAmount>
+</citizenTaxForm>
